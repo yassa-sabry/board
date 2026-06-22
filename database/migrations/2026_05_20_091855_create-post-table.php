@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
-            $table->id();
+            $table->Uuid('id')->primary();
+               $table->string('author');
             $table->string('title');
             $table->string('content');
             $table->boolean('published');

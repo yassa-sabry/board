@@ -14,8 +14,8 @@ return new class extends Migration
          Schema::create('post-tages',function(Blueprint $table){
 
             $table->id();
-            $table->foreignId('post_id')->constrained('posts')->cascadeOnDelete();
-            $table->foreignId('tage_id')->constrained('tages')->cascadeOnDelete();
+            $table->foreignId('post_id')->unique()->constrained('posts')->cascadeOnDelete();
+            $table->foreignId('tage_id')->unique()->constrained('tages')->cascadeOnDelete();
            $table->timestamps();
         });
     }

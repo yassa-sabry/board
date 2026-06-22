@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-            Schema::table('post-tages',function(Blueprint $table){
-
-            $table->unique('post_id','tage_id');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role')->default('viewer');
         });
     }
 
@@ -22,9 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('post-tages',function(Blueprint $table){
-
-            $table->dropUnique('post_id','tage_id');
+        Schema::table('users', function (Blueprint $table) {
+            //
         });
     }
 };
